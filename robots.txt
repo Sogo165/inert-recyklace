@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inert-recyklace.cz/sitemap.xml
