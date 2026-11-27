@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inert Recyklace — stavební materiály, recyklace a zemní práce</title>
+  <meta name="description" content="Příjem a likvidace stavebních materiálů, prodej betonového recyklátu, zeminy a asfaltu, zemní a demoliční práce. INERT-RECYKLACE s.r.o.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0b0a">
+  <meta property="og:title" content="Inert Recyklace">
+  <meta property="og:description" content="Příjem a likvidace stavebních materiálů, prodej recyklátů, zemní a demoliční práce.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0a'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%238ee08a'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0a0b0a;
+      --panel: #111411;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --fg: #eef1ee;
+      --muted: #8d968e;
+      --accent: #8ee08a;
+      --accent-ink: #08120a;
+      --radius: 18px;
+      --max: 1080px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(900px 520px at 50% -10%, rgba(142, 224, 138, 0.10), transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- hlavička ---------- */
+
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 11, 10, 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .head-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 650;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .head-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+    }
+
+    .head-nav a { text-decoration: none; color: var(--muted); transition: color 0.2s; }
+    .head-nav a:hover { color: var(--fg); }
+
+    .head-nav .pill {
+      color: var(--accent);
+      border: 1px solid rgba(142, 224, 138, 0.35);
+      border-radius: 999px;
+      padding: 7px 14px;
+    }
+
+    .head-nav .pill:hover { background: rgba(142, 224, 138, 0.08); }
+
+    /* ---------- úvod ---------- */
+
+    .hero { padding-top: 88px; padding-bottom: 56px; }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5.2vw, 3.4rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      font-weight: 660;
+      max-width: 18ch;
+    }
+
+    .lead {
+      margin: 22px 0 0;
+      max-width: 60ch;
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--line-strong);
+    }
+
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------- karty služeb ---------- */
+
+    section[id] { scroll-margin-top: 84px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #111411, #0d0f0d);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+    }
+
+    .list li {
+      position: relative;
+      padding: 8px 0 8px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.97rem;
+    }
+
+    .list li:first-child { border-top: 0; }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 1.15em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.75;
+    }
+
+    /* ---------- informace ---------- */
+
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      padding-top: 48px;
+      padding-bottom: 8px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      background: rgba(17, 20, 17, 0.6);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hours {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .hours:last-child { border-bottom: 0; padding-bottom: 0; }
+    .hours span:last-child { color: var(--muted); }
+
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 9px 20px;
+      font-size: 0.95rem;
+    }
+
+    dt { color: var(--muted); }
+    dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+    /* ---------- mapa ---------- */
+
+    .map { padding-top: 56px; padding-bottom: 76px; }
+
+    .map h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      letter-spacing: -0.015em;
+      font-weight: 650;
+    }
+
+    .coords {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.95rem;
+    }
+
+    .mapframe {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0d0f0d;
+    }
+
+    .mapframe iframe {
+      display: block;
+      width: 100%;
+      height: 380px;
+      border: 0;
+    }
+
+    .map-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* ---------- patička ---------- */
+
+    .site-foot {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .head-nav a:not(.pill) { display: none; }
+      .hero { padding-top: 64px; }
+      .mapframe iframe { height: 280px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="/">Inert Recyklace</a>
+      <nav class="head-nav">
+        <a href="#sluzby">Služby</a>
+        <a href="#info">Firma</a>
+        <a class="pill" href="#mapa">Mapa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Recyklace stavebních materiálů</p>
+      <h1>Příjem, recyklace a prodej stavebních materiálů</h1>
+      <p class="lead">Beton, stavební suť, asfaltové kry i výkopová zemina. Prodáváme recykláty a zajišťujeme zemní a demoliční práce.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps?q=49.7275339,16.4989984" target="_blank" rel="noopener">Otevřít v mapě</a>
+        <a class="btn ghost" href="#sluzby">Co nabízíme</a>
+      </div>
+    </section>
+
+    <section id="sluzby" class="wrap grid">
+
+      <article class="card">
+        <h2>Příjem a likvidace</h2>
+        <p class="card-sub">Materiály, které k nám přivezete</p>
+        <ul class="list">
+          <li>Beton</li>
+          <li>Stavební suť</li>
+          <li>Asfaltové kry bez obsahu dehtu</li>
+          <li>Výkopová zemina</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Prodej recyklovaných materiálů</h2>
+        <p class="card-sub">Materiál pro další stavbu</p>
+        <ul class="list">
+          <li>Betonový recyklát</li>
+          <li>Prosívaná (katrovaná) zemina</li>
+          <li>Frézovaný asfalt</li>
+          <li>Lomový kámen</li>
+          <li>Opukový kámen zdící</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Zemní a demoliční práce</h2>
+        <p class="card-sub">Technika i obsluha</p>
+        <ul class="list">
+          <li>Pásový bagr 25 t, demoliční drapák, bourací kladivo</li>
+          <li>3× Tatra 8×8</li>
+          <li>1× Tatra 6×6</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <section id="info" class="wrap info">
+
+      <div class="panel">
+        <h2>Otevírací doba</h2>
+        <div class="hours"><span>Po–Pá</span><span>7:00–16:00</span></div>
+        <div class="hours"><span>Jindy</span><span>dle telefonické dohody</span></div>
+      </div>
+
+      <div class="panel">
+        <h2>Fakturační údaje</h2>
+        <dl>
+          <dt>Firma</dt><dd>INERT-RECYKLACE s.r.o.</dd>
+          <dt>IČ</dt><dd>10744223</dd>
+          <dt>DIČ</dt><dd>CZ10744223</dd>
+          <dt>IČZ</dt><dd>CZE01032</dd>
+        </dl>
+      </div>
+
+    </section>
+
+    <section id="mapa" class="wrap map">
+      <h2>Kde nás najdete</h2>
+      <p class="coords">49.7275339N, 16.4989984E</p>
+      <div class="mapframe">
+        <iframe
+          src="https://maps.google.com/maps?q=49.7275339,16.4989984&amp;z=15&amp;output=embed"
+          title="Mapa — INERT-RECYKLACE s.r.o."
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="map-links">
+        <a class="btn" href="https://www.google.com/maps?q=49.7275339,16.4989984" target="_blank" rel="noopener">Otevřít v Google Maps</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span>© 2026 INERT-RECYKLACE s.r.o.</span>
+      <span>IČ 10744223</span>
+    </div>
+  </footer>
+
+</body>
+</html>
