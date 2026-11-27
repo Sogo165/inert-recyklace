@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inert Recyklace — recyklace stavebních materiálů</title>
-  <meta name="description" content="Příjem a likvidace stavebních materiálů, prodej recyklátů, zemní a demoliční práce. INERT-RECYKLACE s.r.o.">
+  <meta name="description" content="Příjem a likvidace stavebních odpadů, prodej recyklátů, zemní a demoliční práce. INERT-RECYKLACE s.r.o.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a0b0a">
   <meta name="color-scheme" content="light dark">
@@ -85,6 +85,16 @@
       position: relative;
       z-index: 1;
     }
+
+    /* ---------- animace při načtení a scrollování ---------- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .reveal.active { opacity: 1; transform: translateY(0); }
 
     /* ---------- hlavička ---------- */
 
@@ -343,7 +353,41 @@
       filter: var(--map-filter);
     }
 
-    .map-foot { margin-top: 14px; font-size: 14px; }
+    .map-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .map-switch {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+    }
+
+    .map-switch button {
+      border: 0;
+      margin: 0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .map-switch button:hover { color: var(--fg); }
+    .map-switch button.is-active { background: var(--fg); color: var(--bg); }
+
     .map-foot a { color: var(--accent); text-underline-offset: 3px; }
 
     /* ---------- patička ---------- */
@@ -400,11 +444,14 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .dot { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
       .to-top, .sign::before, .sign::after { transition: none; }
     }
   </style>
 </head>
 <body>
+
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
   <header class="site-header">
     <div class="wrap head">
@@ -421,19 +468,19 @@
   <main>
 
     <section class="hero">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Recyklace · Prodej · Zemní práce</p>
-      <h1>Recyklace stavebních materiálů</h1>
-      <p class="lead">Přijímáme a likvidujeme stavební materiály, prodáváme recykláty a provádíme zemní a demoliční práce.</p>
+      <p class="kicker reveal"><span class="dot" aria-hidden="true"></span>Recyklace · Prodej · Zemní práce</p>
+      <h1 class="reveal" style="transition-delay: 100ms;">Recyklace stavebních materiálů</h1>
+      <p class="lead reveal" style="transition-delay: 220ms;">Přijímáme a likvidujeme stavební materiály, prodáváme recykláty a provádíme zemní a demoliční práce.</p>
     </section>
 
     <section id="sluzby" class="wrap section">
-      <h2 class="label">Služby</h2>
+      <h2 class="label reveal">Služby</h2>
 
-      <div class="acc">
+      <div class="acc reveal" style="transition-delay: 100ms;">
 
         <details open>
           <summary>
-            <h3>Příjem a likvidace</h3>
+            <h3>Příjem a likvidace stavebních odpadů</h3>
             <span class="sign" aria-hidden="true"></span>
           </summary>
           <div class="acc-body">
@@ -480,17 +527,17 @@
     </section>
 
     <section id="info" class="wrap section">
-      <h2 class="label">Informace</h2>
+      <h2 class="label reveal">Informace</h2>
 
       <div class="panels">
 
-        <div class="panel">
+        <div class="panel reveal">
           <h3 class="label">Otevírací doba</h3>
           <p class="big">7:00–16:00</p>
           <p class="note">Pondělí až pátek, jindy dle telefonické dohody.</p>
         </div>
 
-        <div class="panel">
+        <div class="panel reveal" style="transition-delay: 120ms;">
           <h3 class="label">Fakturační údaje</h3>
           <dl class="facts">
             <div><dt>Firma</dt><dd>INERT-RECYKLACE s.r.o.</dd></div>
@@ -504,20 +551,27 @@
     </section>
 
     <section id="mapa" class="wrap section">
-      <div class="map-head">
+      <div class="map-head reveal">
         <h2 class="label">Kde nás najdete</h2>
         <p class="coords">49.7275339N, 16.4989984E</p>
       </div>
 
-      <div class="map">
+      <div class="map reveal" style="transition-delay: 100ms;">
         <iframe
-          src="https://maps.google.com/maps?q=49.7275339,16.4989984&amp;z=15&amp;output=embed"
+          id="mapFrame"
+          src="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=15&amp;frame=1"
           title="Mapa — INERT-RECYKLACE s.r.o."
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
 
-      <p class="map-foot"><a href="https://www.google.com/maps?q=49.7275339,16.4989984" target="_blank" rel="noopener">Otevřít v Google Maps</a></p>
+      <div class="map-foot reveal" style="transition-delay: 160ms;">
+        <div class="map-switch" role="group" aria-label="Zvolit mapu">
+          <button type="button" data-map="mapy" class="is-active" aria-pressed="true">Mapy.cz</button>
+          <button type="button" data-map="google" aria-pressed="false">Google</button>
+        </div>
+        <a id="mapLink" href="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=15" target="_blank" rel="noopener">Otevřít v Mapy.com</a>
+      </div>
     </section>
 
   </main>
@@ -580,6 +634,78 @@
       onScroll();
       top.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+
+    /* animace při scrollování */
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!items.length) return;
+
+      if (!('IntersectionObserver' in window) ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach(function (el) { el.classList.add('active'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('active');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+      items.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* vždy jen jedna otevřená sekce */
+    (function () {
+      var all = Array.prototype.slice.call(document.querySelectorAll('.acc details'));
+      all.forEach(function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          all.forEach(function (other) {
+            if (other !== d && other.open) other.open = false;
+          });
+        });
+      });
+    })();
+
+    /* přepínač Mapy.cz / Google */
+    (function () {
+      var frame = document.getElementById('mapFrame');
+      var link = document.getElementById('mapLink');
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.map-switch button'));
+      if (!frame || !link) return;
+
+      var maps = {
+        mapy: {
+          src: 'https://mapy.com/cs/zakladni?source=coor&id=16.4989984%2C49.7275339&x=16.4989984&y=49.7275339&z=15&frame=1',
+          link: 'https://mapy.com/cs/zakladni?source=coor&id=16.4989984%2C49.7275339&x=16.4989984&y=49.7275339&z=15',
+          label: 'Otevřít v Mapy.com'
+        },
+        google: {
+          src: 'https://maps.google.com/maps?q=49.7275339,16.4989984&z=15&output=embed',
+          link: 'https://www.google.com/maps?q=49.7275339,16.4989984',
+          label: 'Otevřít v Google Maps'
+        }
+      };
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-map');
+          var cfg = maps[key];
+          if (!cfg) return;
+          frame.src = cfg.src;
+          link.href = cfg.link;
+          link.textContent = cfg.label;
+          buttons.forEach(function (o) {
+            var on = o === b;
+            o.classList.toggle('is-active', on);
+            o.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
       });
     })();
   </script>
