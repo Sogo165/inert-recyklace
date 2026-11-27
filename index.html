@@ -3,108 +3,875 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inert Recyklace</title>
-  <meta name="description" content="Inert Recyklace — nový web je v přípravě.">
-  <meta name="theme-color" content="#0a0b0a">
-  <meta property="og:title" content="Inert Recyklace">
-  <meta property="og:description" content="Nový web je v přípravě.">
+  <title>Inert Recyklace — příjem a likvidace stavebních odpadů</title>
+  <meta name="description" content="Příjem a likvidace stavebních odpadů, prodej recyklátů, zemní a demoliční práce. INERT-RECYKLACE s.r.o.">
+  <link rel="canonical" href="https://inert-recyklace.cz/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://inert-recyklace.cz/">
+  <meta property="og:site_name" content="INERT-RECYKLACE s.r.o.">
+  <meta property="og:title" content="Inert Recyklace — příjem a likvidace stavebních odpadů">
+  <meta property="og:description" content="Příjem a likvidace stavebních odpadů, prodej recyklátů, zemní a demoliční práce.">
+  <meta name="theme-color" content="#0a0b0a">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0a'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%238ee08a'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var mode = null;
+      try { mode = localStorage.getItem('theme'); } catch (e) {}
+      if (mode !== 'dark' && mode !== 'light') {
+        mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', mode);
+    })();
+  </script>
   <style>
+    :root {
+      --bg: #0a0b0a;
+      --panel: rgba(255, 255, 255, 0.035);
+      --panel-hover: rgba(255, 255, 255, 0.07);
+      --fg: #eef1ee;
+      --muted: #8d968e;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --accent: #8ee08a;
+      --accent-soft: rgba(142, 224, 138, 0.13);
+      --glow: radial-gradient(900px 520px at 50% -12%, rgba(142, 224, 138, 0.13), transparent 62%);
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --wrap: 880px;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f6f2;
+      --panel: rgba(20, 26, 21, 0.03);
+      --panel-hover: rgba(20, 26, 21, 0.06);
+      --fg: #141a15;
+      --muted: #5f6a61;
+      --line: rgba(20, 26, 21, 0.12);
+      --line-strong: rgba(20, 26, 21, 0.24);
+      --accent: #1e6b3f;
+      --accent-soft: rgba(30, 107, 63, 0.10);
+      --glow: radial-gradient(900px 520px at 50% -12%, rgba(30, 107, 63, 0.07), transparent 62%);
+      color-scheme: light;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
 
-    html, body { margin: 0; height: 100%; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background: #0a0b0a;
-      color: #eef1ee;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.7 var(--sans);
       -webkit-font-smoothing: antialiased;
-      display: grid;
-      place-items: center;
-      min-height: 100svh;
-      padding: 32px;
-      position: relative;
-      overflow: hidden;
     }
 
-    /* jemný zelený svit - jen dekorace */
     body::before {
       content: "";
-      position: absolute;
+      position: fixed;
       inset: 0;
-      background:
-        radial-gradient(900px 480px at 50% -8%, rgba(142, 224, 138, 0.12), transparent 62%),
-        radial-gradient(700px 420px at 50% 115%, rgba(142, 224, 138, 0.05), transparent 60%);
+      background: var(--glow);
       pointer-events: none;
+      z-index: 0;
+      animation: glowShift 26s ease-in-out infinite;
     }
 
-    main {
+    @keyframes glowShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.72; transform: scale(1.06); }
+    }
+
+    a { color: inherit; }
+    a:hover { color: var(--accent); }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 28px;
       position: relative;
-      text-align: center;
-      max-width: 640px;
+      z-index: 1;
     }
 
-    .name {
-      margin: 0;
-      font-size: clamp(1.75rem, 6.5vw, 3rem);
-      font-weight: 650;
-      line-height: 1.15;
-      letter-spacing: 0.22em;
-      text-indent: 0.22em;
+    /* ---------- animace při načtení a scrollování ---------- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* ---------- hlavička ---------- */
+
+    .site-header { border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .wordmark {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    .rule {
-      width: 64px;
-      height: 1px;
-      margin: 28px auto;
-      background: linear-gradient(90deg, transparent, #8ee08a, transparent);
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
     }
 
-    .status {
+    .theme-toggle:hover { border-color: var(--line-strong); background: var(--panel); }
+
+    .head-right { display: flex; align-items: center; gap: 18px; }
+
+    .phone {
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .phone:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ---------- úvod ---------- */
+
+    .hero {
+      text-align: center;
+      padding: clamp(78px, 12vw, 128px) 28px clamp(56px, 8vw, 84px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin: 0;
-      font-size: 0.78rem;
-      letter-spacing: 0.32em;
+      margin: 0 0 26px;
+      font-size: 11px;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: #8ee08a;
+      color: var(--accent);
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #8ee08a;
-      animation: pulse 2.4s ease-out infinite;
-    }
-
-    .note {
-      margin: 18px 0 0;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: #7e877e;
+      background: var(--accent);
+      animation: pulse 2.6s ease-out infinite;
     }
 
     @keyframes pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(142, 224, 138, 0.45); }
-      70%  { box-shadow: 0 0 0 12px rgba(142, 224, 138, 0); }
+      0%   { box-shadow: 0 0 0 0 var(--accent-soft); }
+      70%  { box-shadow: 0 0 0 10px rgba(142, 224, 138, 0); }
       100% { box-shadow: 0 0 0 0 rgba(142, 224, 138, 0); }
     }
 
+    h1 {
+      margin: 0 auto;
+      max-width: 20ch;
+      font-size: clamp(2.05rem, 5.4vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 24px auto 0;
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+    }
+
+    /* ---------- sekce ---------- */
+
+    .section { padding-bottom: clamp(52px, 8vw, 80px); }
+
+    .label {
+      margin: 0 0 22px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- služby ---------- */
+
+    .acc { border-top: 1px solid var(--line); }
+    .acc details { border-bottom: 1px solid var(--line); }
+
+    .acc summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 2px;
+      cursor: pointer;
+    }
+
+    .acc summary::-webkit-details-marker { display: none; }
+
+    .acc summary h3 {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .acc summary:hover h3 { color: var(--accent); }
+
+    .sign { position: relative; flex: none; width: 12px; height: 12px; }
+
+    .sign::before,
+    .sign::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 12px;
+      height: 1px;
+      background: var(--accent);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .sign::after { transform: rotate(90deg); }
+    details[open] .sign::after { transform: rotate(0deg); opacity: 0; }
+
+    .acc-body { padding: 0 2px; overflow: hidden; }
+
+    .acc-body ul {
+      columns: 2;
+      column-gap: 48px;
+      max-width: 660px;
+      margin: 0;
+      padding: 0 0 30px;
+      list-style: none;
+    }
+
+    .acc-body li {
+      position: relative;
+      margin: 0 0 9px;
+      padding-left: 16px;
+      font-size: 15px;
+      color: var(--muted);
+      break-inside: avoid;
+    }
+
+    .acc-body li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+
+    /* ---------- informace ---------- */
+
+    .panels {
+      display: grid;
+      grid-template-columns: minmax(0, 520px);
+      gap: 16px;
+    }
+
+    .panel {
+      padding: 26px 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .panel .label { margin-bottom: 16px; }
+
+    .big {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+
+    .phone-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      transition: border-color 0.2s;
+    }
+
+    .phone-link:hover { border-color: var(--accent); }
+
+    /* ---------- mapa ---------- */
+
+    .map-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-bottom: 18px;
+    }
+
+    .map-head .label { margin-bottom: 0; }
+
+    .coords {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    .map-activate {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .map-activate span {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 11, 10, 0.72);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .map iframe {
+      display: block;
+      width: 100%;
+      height: clamp(300px, 40vw, 420px);
+      border: 0;
+    }
+
+    /* na dotykových zařízeních mapa nezachytává scroll, dokud ji uživatel neaktivuje */
+    @media (hover: none), (pointer: coarse) {
+      .map iframe { pointer-events: none; }
+      .map-activate { display: flex; }
+      .map.is-active iframe { pointer-events: auto; }
+      .map.is-active .map-activate { display: none; }
+    }
+
+    .map-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .map-switch {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+    }
+
+    .map-switch button {
+      border: 0;
+      margin: 0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .map-switch button:hover { color: var(--fg); }
+    .map-switch button.is-active { background: var(--fg); color: var(--bg); }
+
+    .map-foot a { color: var(--accent); text-underline-offset: 3px; }
+
+    /* ---------- patička ---------- */
+
+    footer { border-top: 1px solid var(--line); position: relative; z-index: 1; }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px 24px;
+      padding-top: 26px;
+      padding-bottom: 26px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .foot-company { display: flex; flex-direction: column; gap: 4px; }
+
+    .foot-credit {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .foot-credit a { color: var(--fg); text-decoration: none; }
+    .foot-credit a:hover { color: var(--accent); }
+
+    /* ---------- zpět nahoru ---------- */
+
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--panel);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: var(--fg);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s, border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .to-top.visible { opacity: 1; visibility: visible; transform: none; }
+
+    .to-top:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    /* ---------- responzivita ---------- */
+
+    @media (max-width: 720px) {
+      .panels { grid-template-columns: 1fr; }
+      .acc-body ul { columns: 1; }
+      .to-top { right: 16px; bottom: 16px; }
+      .foot { padding-right: 64px; }
+    }
+
+    @media (max-width: 480px) {
+      .phone .cc { display: none; }
+      .head-right { gap: 12px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .dot { animation: none; }
+      body::before { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .to-top, .sign::before, .sign::after { transition: none; }
     }
   </style>
 </head>
 <body>
+
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+  <header class="site-header">
+    <div class="wrap head">
+      <a class="wordmark" href="/">Inert Recyklace</a>
+      <div class="head-right">
+        <a class="phone" href="tel:+420776067343"><span class="cc">+420&nbsp;</span>776&nbsp;067&nbsp;343</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý režim" title="Přepnout téma">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <h1 class="name">Inert Recyklace</h1>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="status"><span class="dot" aria-hidden="true"></span>In progress</p>
-    <p class="note">Web je v přípravě. Brzy se tu objeví víc.</p>
+
+    <section class="hero">
+      <p class="kicker reveal"><span class="dot" aria-hidden="true"></span>Recyklace · Prodej · Zemní práce</p>
+      <h1 class="reveal" style="transition-delay: 100ms;">Příjem a likvidace stavebních odpadů</h1>
+      <p class="lead reveal" style="transition-delay: 220ms;">Prodáváme recyklované materiály a provádíme zemní a demoliční práce.</p>
+    </section>
+
+    <section id="sluzby" class="wrap section">
+      <h2 class="label reveal">Služby</h2>
+
+      <div class="acc reveal" style="transition-delay: 100ms;">
+
+        <details>
+          <summary>
+            <h3>Příjem a likvidace stavebních odpadů</h3>
+            <span class="sign" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>Beton</li>
+              <li>Stavební suť</li>
+              <li>Asfaltové kry bez obsahu dehtu</li>
+              <li>Výkopová zemina</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <h3>Prodej recyklovaných materiálů</h3>
+            <span class="sign" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>Betonový recyklát</li>
+              <li>Prosívaná (katrovaná) zemina</li>
+              <li>Frézovaný asfalt</li>
+              <li>Lomový kámen</li>
+              <li>Opukový kámen zdící</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <h3>Zemní a demoliční práce</h3>
+            <span class="sign" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>Pásový bagr 25 t, demoliční drapák, bourací kladivo</li>
+              <li>3× Tatra 8×8</li>
+              <li>1× Tatra 6×6</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <section id="info" class="wrap section">
+      <h2 class="label reveal">Informace</h2>
+
+      <div class="panels">
+
+        <div class="panel reveal">
+          <h3 class="label">Otevírací doba</h3>
+          <p class="big">7:00–16:00</p>
+          <p class="note">Pondělí až pátek, jindy dle telefonické dohody.</p>
+          <p class="note"><a class="phone-link" href="tel:+420776067343">+420 776 067 343</a></p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="mapa" class="wrap section">
+      <div class="map-head reveal">
+        <h2 class="label">Kde nás najdete</h2>
+        <p class="coords">49.7275339N, 16.4989984E</p>
+      </div>
+
+      <div class="map reveal" style="transition-delay: 100ms;">
+        <iframe
+          id="mapFrame"
+          src="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=13&amp;frame=1"
+          title="Mapa — INERT-RECYKLACE s.r.o."
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <button type="button" class="map-activate" id="mapActivate">
+          <span>Klepnutím zapnete mapu</span>
+        </button>
+      </div>
+
+      <div class="map-foot reveal" style="transition-delay: 160ms;">
+        <div class="map-switch" role="group" aria-label="Zvolit mapu">
+          <button type="button" data-map="mapy" class="is-active" aria-pressed="true">Mapy.cz</button>
+          <button type="button" data-map="google" aria-pressed="false">Google</button>
+        </div>
+        <a id="mapLink" href="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=13" target="_blank" rel="noopener">Otevřít v Mapy.com</a>
+      </div>
+    </section>
+
   </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="foot-company">
+        <span>© 2026 INERT-RECYKLACE s.r.o.</span>
+        <span>IČ 10744223 · DIČ CZ10744223 · IČZ CZE01032</span>
+      </div>
+      <div class="foot-credit">
+        Web by <a href="https://oharek.cz" target="_blank" rel="noopener">Jan Oharek</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Zpět nahoru">↑</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function stored() {
+        try {
+          var v = localStorage.getItem('theme');
+          return (v === 'dark' || v === 'light') ? v : null;
+        } catch (e) { return null; }
+      }
+
+      function current() {
+        return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function sync() {
+        var dark = current() === 'dark';
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Přepnout světlý režim' : 'Přepnout tmavý režim');
+        if (meta) meta.setAttribute('content', dark ? '#0a0b0a' : '#f6f6f2');
+      }
+
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+
+      mq.addEventListener('change', function (e) {
+        if (!stored()) {
+          root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+          sync();
+        }
+      });
+
+      sync();
+
+      var top = document.getElementById('toTop');
+      function onScroll() {
+        top.classList.toggle('visible', window.scrollY > 600);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      top.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+
+    /* animace při scrollování */
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!items.length) return;
+
+      if (!('IntersectionObserver' in window) ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach(function (el) { el.classList.add('active'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('active');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+      items.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* plynulé rozevírání + vždy jen jedna otevřená sekce */
+    (function () {
+      var all = Array.prototype.slice.call(document.querySelectorAll('.acc details'));
+      if (!all.length) return;
+
+      var DUR = 320;
+      var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+
+      function bodyOf(d) { return d.querySelector('.acc-body'); }
+
+      function expand(d) {
+        var body = bodyOf(d);
+        d.open = true;
+        if (!body) return;
+        body.style.overflow = 'hidden';
+        body.style.height = '0px';
+        void body.offsetHeight;
+        body.style.transition = 'height ' + DUR + 'ms ' + EASE;
+        body.style.height = body.scrollHeight + 'px';
+        window.setTimeout(function () {
+          body.style.transition = '';
+          body.style.height = '';
+          body.style.overflow = '';
+        }, DUR + 30);
+      }
+
+      function collapse(d) {
+        var body = bodyOf(d);
+        var token = (d._token || 0) + 1;
+        d._token = token;
+        if (!body) { d.open = false; return; }
+        body.style.overflow = 'hidden';
+        body.style.height = body.scrollHeight + 'px';
+        void body.offsetHeight;
+        body.style.transition = 'height ' + DUR + 'ms ' + EASE;
+        body.style.height = '0px';
+        window.setTimeout(function () {
+          if (d._token !== token) return;
+          d.open = false;
+          body.style.transition = '';
+          body.style.height = '';
+          body.style.overflow = '';
+        }, DUR + 10);
+      }
+
+      all.forEach(function (d) {
+        var summary = d.querySelector('summary');
+        if (!summary) return;
+        summary.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (d.open) {
+            collapse(d);
+          } else {
+            all.forEach(function (other) {
+              if (other !== d && other.open) collapse(other);
+            });
+            expand(d);
+          }
+        });
+      });
+    })();
+
+    /* přepínač Mapy.cz / Google */
+    (function () {
+      var frame = document.getElementById('mapFrame');
+      var link = document.getElementById('mapLink');
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.map-switch button'));
+      if (!frame || !link || !buttons.length) return;
+
+      var LAT = '49.7275339';
+      var LON = '16.4989984';
+      var ID = encodeURIComponent(LON + ',' + LAT);
+      var isAndroid = /Android/i.test(navigator.userAgent);
+
+      function zoom() {
+        return window.innerWidth < 600 ? 12 : 13;
+      }
+
+      function build() {
+        var z = zoom();
+        return {
+          mapy: {
+            src: 'https://mapy.com/cs/zakladni?source=coor&id=' + ID + '&x=' + LON + '&y=' + LAT + '&z=' + z + '&frame=1',
+            link: isAndroid
+              ? 'geo:' + LAT + ',' + LON
+              : 'https://mapy.com/cs/zakladni?source=coor&id=' + ID + '&x=' + LON + '&y=' + LAT + '&z=' + z,
+            label: 'Otevřít v Mapy.com'
+          },
+          google: {
+            src: 'https://maps.google.com/maps?q=' + LAT + ',' + LON + '&z=' + z + '&output=embed',
+            link: 'https://www.google.com/maps?q=' + LAT + ',' + LON,
+            label: 'Otevřít v Google Maps'
+          }
+        };
+      }
+
+      var maps = build();
+      var current = 'mapy';
+
+      function apply(key, setFrame) {
+        var cfg = maps[key];
+        if (!cfg) return;
+        if (setFrame) frame.src = cfg.src;
+        link.href = cfg.link;
+        link.textContent = cfg.label;
+        buttons.forEach(function (b) {
+          var on = b.getAttribute('data-map') === key;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        current = key;
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          apply(b.getAttribute('data-map'), true);
+        });
+      });
+
+      /* na mobilu je výchozí zoom 12, tak ho hned použij */
+      if (zoom() !== 13) frame.src = maps.mapy.src;
+      apply('mapy', false);
+
+      var t;
+      window.addEventListener('resize', function () {
+        clearTimeout(t);
+        t = setTimeout(function () {
+          maps = build();
+          link.href = maps[current].link;
+        }, 250);
+      });
+
+      var activate = document.getElementById('mapActivate');
+      var mapBox = document.querySelector('.map');
+      if (activate && mapBox) {
+        activate.addEventListener('click', function () {
+          mapBox.classList.add('is-active');
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>
