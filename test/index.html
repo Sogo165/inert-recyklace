@@ -71,6 +71,12 @@
       background: var(--glow);
       pointer-events: none;
       z-index: 0;
+      animation: glowShift 26s ease-in-out infinite;
+    }
+
+    @keyframes glowShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.72; transform: scale(1.06); }
     }
 
     a { color: inherit; }
@@ -444,6 +450,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .dot { animation: none; }
+      body::before { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .to-top, .sign::before, .sign::after { transition: none; }
     }
