@@ -31,7 +31,6 @@
       --accent: #8ee08a;
       --accent-soft: rgba(142, 224, 138, 0.13);
       --glow: radial-gradient(900px 520px at 50% -12%, rgba(142, 224, 138, 0.13), transparent 62%);
-      --map-filter: invert(0.92) hue-rotate(180deg) saturate(0.72);
       --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --wrap: 880px;
       color-scheme: dark;
@@ -48,7 +47,6 @@
       --accent: #1e6b3f;
       --accent-soft: rgba(30, 107, 63, 0.10);
       --glow: radial-gradient(900px 520px at 50% -12%, rgba(30, 107, 63, 0.07), transparent 62%);
-      --map-filter: none;
       color-scheme: light;
     }
 
@@ -356,7 +354,6 @@
       width: 100%;
       height: clamp(300px, 40vw, 420px);
       border: 0;
-      filter: var(--map-filter);
     }
 
     .map-foot {
@@ -566,7 +563,7 @@
       <div class="map reveal" style="transition-delay: 100ms;">
         <iframe
           id="mapFrame"
-          src="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=15&amp;frame=1"
+          src="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=13&amp;frame=1"
           title="Mapa — INERT-RECYKLACE s.r.o."
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -577,7 +574,7 @@
           <button type="button" data-map="mapy" class="is-active" aria-pressed="true">Mapy.cz</button>
           <button type="button" data-map="google" aria-pressed="false">Google</button>
         </div>
-        <a id="mapLink" href="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=15" target="_blank" rel="noopener">Otevřít v Mapy.com</a>
+        <a id="mapLink" href="https://mapy.com/cs/zakladni?source=coor&amp;id=16.4989984%2C49.7275339&amp;x=16.4989984&amp;y=49.7275339&amp;z=13" target="_blank" rel="noopener">Otevřít v Mapy.com</a>
       </div>
     </section>
 
@@ -684,35 +681,69 @@
       var frame = document.getElementById('mapFrame');
       var link = document.getElementById('mapLink');
       var buttons = Array.prototype.slice.call(document.querySelectorAll('.map-switch button'));
-      if (!frame || !link) return;
+      if (!frame || !link || !buttons.length) return;
 
-      var maps = {
-        mapy: {
-          src: 'https://mapy.com/cs/zakladni?source=coor&id=16.4989984%2C49.7275339&x=16.4989984&y=49.7275339&z=15&frame=1',
-          link: 'https://mapy.com/cs/zakladni?source=coor&id=16.4989984%2C49.7275339&x=16.4989984&y=49.7275339&z=15',
-          label: 'Otevřít v Mapy.com'
-        },
-        google: {
-          src: 'https://maps.google.com/maps?q=49.7275339,16.4989984&z=15&output=embed',
-          link: 'https://www.google.com/maps?q=49.7275339,16.4989984',
-          label: 'Otevřít v Google Maps'
-        }
-      };
+      var LAT = '49.7275339';
+      var LON = '16.4989984';
+      var ID = encodeURIComponent(LON + ',' + LAT);
+      var isAndroid = /Android/i.test(navigator.userAgent);
+
+      function zoom() {
+        return window.innerWidth < 600 ? 12 : 13;
+      }
+
+      function build() {
+        var z = zoom();
+        return {
+          mapy: {
+            src: 'https://mapy.com/cs/zakladni?source=coor&id=' + ID + '&x=' + LON + '&y=' + LAT + '&z=' + z + '&frame=1',
+            link: isAndroid
+              ? 'geo:' + LAT + ',' + LON
+              : 'https://mapy.com/cs/zakladni?source=coor&id=' + ID + '&x=' + LON + '&y=' + LAT + '&z=' + z,
+            label: 'Otevřít v Mapy.com'
+          },
+          google: {
+            src: 'https://maps.google.com/maps?q=' + LAT + ',' + LON + '&z=' + z + '&output=embed',
+            link: 'https://www.google.com/maps?q=' + LAT + ',' + LON,
+            label: 'Otevřít v Google Maps'
+          }
+        };
+      }
+
+      var maps = build();
+      var current = 'mapy';
+
+      function apply(key, setFrame) {
+        var cfg = maps[key];
+        if (!cfg) return;
+        if (setFrame) frame.src = cfg.src;
+        link.href = cfg.link;
+        link.textContent = cfg.label;
+        buttons.forEach(function (b) {
+          var on = b.getAttribute('data-map') === key;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        current = key;
+      }
 
       buttons.forEach(function (b) {
         b.addEventListener('click', function () {
-          var key = b.getAttribute('data-map');
-          var cfg = maps[key];
-          if (!cfg) return;
-          frame.src = cfg.src;
-          link.href = cfg.link;
-          link.textContent = cfg.label;
-          buttons.forEach(function (o) {
-            var on = o === b;
-            o.classList.toggle('is-active', on);
-            o.setAttribute('aria-pressed', on ? 'true' : 'false');
-          });
+          apply(b.getAttribute('data-map'), true);
         });
+      });
+
+      /* na mobilu je výchozí zoom 12, tak ho hned použij */
+      if (zoom() !== 13) frame.src = maps.mapy.src;
+      apply('mapy', false);
+
+      var t;
+      window.addEventListener('resize', function () {
+        clearTimeout(t);
+        t = setTimeout(function () {
+          maps = build();
+          link.href = maps[current].link;
+        }, 250);
       });
     })();
   </script>
