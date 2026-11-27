@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inert Recyklace — recyklace stavebních materiálů</title>
+  <title>Inert Recyklace — příjem a likvidace stavebních odpadů</title>
   <meta name="description" content="Příjem a likvidace stavebních odpadů, prodej recyklátů, zemní a demoliční práce. INERT-RECYKLACE s.r.o.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a0b0a">
@@ -139,6 +139,19 @@
 
     .theme-toggle:hover { border-color: var(--line-strong); background: var(--panel); }
 
+    .head-right { display: flex; align-items: center; gap: 18px; }
+
+    .phone {
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .phone:hover { color: var(--accent); border-color: var(--accent); }
+
     /* ---------- úvod ---------- */
 
     .hero {
@@ -247,14 +260,14 @@
     .sign::after { transform: rotate(90deg); }
     details[open] .sign::after { transform: rotate(0deg); opacity: 0; }
 
-    .acc-body { padding: 0 2px 30px; }
+    .acc-body { padding: 0 2px; overflow: hidden; }
 
     .acc-body ul {
       columns: 2;
       column-gap: 48px;
       max-width: 660px;
       margin: 0;
-      padding: 0;
+      padding: 0 0 30px;
       list-style: none;
     }
 
@@ -305,6 +318,15 @@
     }
 
     .note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+
+    .phone-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      transition: border-color 0.2s;
+    }
+
+    .phone-link:hover { border-color: var(--accent); }
 
     .facts { display: grid; gap: 10px; margin: 0; }
 
@@ -445,6 +467,11 @@
       .foot { padding-right: 64px; }
     }
 
+    @media (max-width: 480px) {
+      .phone .cc { display: none; }
+      .head-right { gap: 12px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .dot { animation: none; }
@@ -461,12 +488,15 @@
   <header class="site-header">
     <div class="wrap head">
       <a class="wordmark" href="/">Inert Recyklace</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý režim" title="Přepnout téma">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="12" cy="12" r="8.5"></circle>
-          <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"></path>
-        </svg>
-      </button>
+      <div class="head-right">
+        <a class="phone" href="tel:+420776067343"><span class="cc">+420&nbsp;</span>776&nbsp;067&nbsp;343</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý režim" title="Přepnout téma">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -474,8 +504,8 @@
 
     <section class="hero">
       <p class="kicker reveal"><span class="dot" aria-hidden="true"></span>Recyklace · Prodej · Zemní práce</p>
-      <h1 class="reveal" style="transition-delay: 100ms;">Recyklace stavebních materiálů</h1>
-      <p class="lead reveal" style="transition-delay: 220ms;">Přijímáme a likvidujeme stavební materiály, prodáváme recykláty a provádíme zemní a demoliční práce.</p>
+      <h1 class="reveal" style="transition-delay: 100ms;">Příjem a likvidace stavebních odpadů</h1>
+      <p class="lead reveal" style="transition-delay: 220ms;">Prodáváme recyklované materiály a provádíme zemní a demoliční práce.</p>
     </section>
 
     <section id="sluzby" class="wrap section">
@@ -540,6 +570,7 @@
           <h3 class="label">Otevírací doba</h3>
           <p class="big">7:00–16:00</p>
           <p class="note">Pondělí až pátek, jindy dle telefonické dohody.</p>
+          <p class="note"><a class="phone-link" href="tel:+420776067343">+420 776 067 343</a></p>
         </div>
 
         <div class="panel reveal" style="transition-delay: 120ms;">
@@ -664,15 +695,64 @@
       items.forEach(function (el) { io.observe(el); });
     })();
 
-    /* vždy jen jedna otevřená sekce */
+    /* plynulé rozevírání + vždy jen jedna otevřená sekce */
     (function () {
       var all = Array.prototype.slice.call(document.querySelectorAll('.acc details'));
+      if (!all.length) return;
+
+      var DUR = 320;
+      var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+
+      function bodyOf(d) { return d.querySelector('.acc-body'); }
+
+      function expand(d) {
+        var body = bodyOf(d);
+        d.open = true;
+        if (!body) return;
+        body.style.overflow = 'hidden';
+        body.style.height = '0px';
+        void body.offsetHeight;
+        body.style.transition = 'height ' + DUR + 'ms ' + EASE;
+        body.style.height = body.scrollHeight + 'px';
+        window.setTimeout(function () {
+          body.style.transition = '';
+          body.style.height = '';
+          body.style.overflow = '';
+        }, DUR + 30);
+      }
+
+      function collapse(d) {
+        var body = bodyOf(d);
+        var token = (d._token || 0) + 1;
+        d._token = token;
+        if (!body) { d.open = false; return; }
+        body.style.overflow = 'hidden';
+        body.style.height = body.scrollHeight + 'px';
+        void body.offsetHeight;
+        body.style.transition = 'height ' + DUR + 'ms ' + EASE;
+        body.style.height = '0px';
+        window.setTimeout(function () {
+          if (d._token !== token) return;
+          d.open = false;
+          body.style.transition = '';
+          body.style.height = '';
+          body.style.overflow = '';
+        }, DUR + 10);
+      }
+
       all.forEach(function (d) {
-        d.addEventListener('toggle', function () {
-          if (!d.open) return;
-          all.forEach(function (other) {
-            if (other !== d && other.open) other.open = false;
-          });
+        var summary = d.querySelector('summary');
+        if (!summary) return;
+        summary.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (d.open) {
+            collapse(d);
+          } else {
+            all.forEach(function (other) {
+              if (other !== d && other.open) collapse(other);
+            });
+            expand(d);
+          }
         });
       });
     })();
