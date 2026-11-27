@@ -292,6 +292,13 @@
       padding-bottom: 28px;
     }
 
+    .map-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 28px;
+    }
+
     .coords {
       margin: 0;
       font-size: 15px;
@@ -364,7 +371,7 @@
     }
 
     @media (max-width: 640px) {
-      .site-header nav a:not(:last-child) { display: none; }
+      .site-header nav { display: none; }
       .header-inner { padding-top: 18px; padding-bottom: 18px; }
       .hero-foot { margin-top: 44px; }
     }
@@ -486,8 +493,10 @@
     <section id="mapa" class="map">
       <div class="wrap map-head">
         <h2 class="section-title">Kde nás najdete</h2>
-        <p class="coords">49.7275339N, 16.4989984E</p>
-        <a href="https://www.google.com/maps?q=49.7275339,16.4989984" target="_blank" rel="noopener">Otevřít v Google Maps</a>
+        <div class="map-meta">
+          <p class="coords">49.7275339N, 16.4989984E</p>
+          <a href="https://www.google.com/maps?q=49.7275339,16.4989984" target="_blank" rel="noopener">Otevřít v Google Maps</a>
+        </div>
       </div>
       <iframe
         src="https://maps.google.com/maps?q=49.7275339,16.4989984&amp;z=15&amp;output=embed"
