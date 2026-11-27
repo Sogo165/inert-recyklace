@@ -80,7 +80,7 @@
     a { color: inherit; }
     a:hover { color: var(--accent); }
 
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
     .wrap {
       max-width: var(--wrap);
@@ -296,7 +296,7 @@
 
     .panels {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 520px);
       gap: 16px;
     }
 
@@ -328,21 +328,6 @@
 
     .phone-link:hover { border-color: var(--accent); }
 
-    .facts { display: grid; gap: 10px; margin: 0; }
-
-    .facts div {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
-
-    .facts dt { color: var(--muted); font-size: 14px; }
-    .facts dd { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
-
     /* ---------- mapa ---------- */
 
     .map-head {
@@ -365,10 +350,35 @@
     }
 
     .map {
+      position: relative;
       border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
       background: var(--panel);
+    }
+
+    .map-activate {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .map-activate span {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 11, 10, 0.72);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
     }
 
     .map iframe {
@@ -376,6 +386,14 @@
       width: 100%;
       height: clamp(300px, 40vw, 420px);
       border: 0;
+    }
+
+    /* na dotykových zařízeních mapa nezachytává scroll, dokud ji uživatel neaktivuje */
+    @media (hover: none), (pointer: coarse) {
+      .map iframe { pointer-events: none; }
+      .map-activate { display: flex; }
+      .map.is-active iframe { pointer-events: auto; }
+      .map.is-active .map-activate { display: none; }
     }
 
     .map-foot {
@@ -423,13 +441,25 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px 20px;
+      align-items: flex-start;
+      gap: 10px 24px;
       padding-top: 26px;
       padding-bottom: 26px;
       font-size: 12px;
       letter-spacing: 0.04em;
       color: var(--muted);
     }
+
+    .foot-company { display: flex; flex-direction: column; gap: 4px; }
+
+    .foot-credit {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .foot-credit a { color: var(--fg); text-decoration: none; }
+    .foot-credit a:hover { color: var(--accent); }
 
     /* ---------- zpět nahoru ---------- */
 
@@ -449,15 +479,17 @@
       font-size: 15px;
       line-height: 1;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
       opacity: 0;
       visibility: hidden;
       transform: translateY(8px);
-      transition: opacity 0.25s, transform 0.25s, visibility 0.25s, border-color 0.2s, color 0.2s;
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s, border-color 0.2s, color 0.2s, background 0.2s;
     }
 
     .to-top.visible { opacity: 1; visibility: visible; transform: none; }
 
-    .to-top:hover { border-color: var(--accent); color: var(--accent); }
+    .to-top:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
     /* ---------- responzivita ---------- */
 
@@ -574,16 +606,6 @@
           <p class="note"><a class="phone-link" href="tel:+420776067343">+420 776 067 343</a></p>
         </div>
 
-        <div class="panel reveal" style="transition-delay: 120ms;">
-          <h3 class="label">Fakturační údaje</h3>
-          <dl class="facts">
-            <div><dt>Firma</dt><dd>INERT-RECYKLACE s.r.o.</dd></div>
-            <div><dt>IČ</dt><dd>10744223</dd></div>
-            <div><dt>DIČ</dt><dd>CZ10744223</dd></div>
-            <div><dt>IČZ</dt><dd>CZE01032</dd></div>
-          </dl>
-        </div>
-
       </div>
     </section>
 
@@ -600,6 +622,9 @@
           title="Mapa — INERT-RECYKLACE s.r.o."
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <button type="button" class="map-activate" id="mapActivate">
+          <span>Klepnutím zapnete mapu</span>
+        </button>
       </div>
 
       <div class="map-foot reveal" style="transition-delay: 160ms;">
@@ -615,8 +640,13 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© 2026 INERT-RECYKLACE s.r.o.</span>
-      <span>IČ 10744223 · DIČ CZ10744223</span>
+      <div class="foot-company">
+        <span>© 2026 INERT-RECYKLACE s.r.o.</span>
+        <span>IČ 10744223 · DIČ CZ10744223 · IČZ CZE01032</span>
+      </div>
+      <div class="foot-credit">
+        Web by <a href="https://oharek.cz" target="_blank" rel="noopener">Jan Oharek</a>
+      </div>
     </div>
   </footer>
 
@@ -827,6 +857,14 @@
           link.href = maps[current].link;
         }, 250);
       });
+
+      var activate = document.getElementById('mapActivate');
+      var mapBox = document.querySelector('.map');
+      if (activate && mapBox) {
+        activate.addEventListener('click', function () {
+          mapBox.classList.add('is-active');
+        });
+      }
     })();
   </script>
 
