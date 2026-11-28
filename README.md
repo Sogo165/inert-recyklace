@@ -1,11 +1,11 @@
 # inert-recyklace.cz
 
-Statická stránka — rozpracováno.
+Statická stránka - rozpracováno.
 
-- `index.html` — úvodní stránka
-- `ochrana-osobnich-udaju.html` — zásady ochrany osobních údajů
-- `analytics.js` — měření návštěvnosti (Umami), společný pro obě stránky
-- `404.html`, `favicon*`, `og-image.png`, `robots.txt`, `sitemap.xml` — doplňky
+- `index.html` - úvodní stránka
+- `ochrana-osobnich-udaju.html` - zásady ochrany osobních údajů
+- `analytics.js` - měření návštěvnosti (Umami), společný pro obě stránky
+- `404.html`, `favicon*`, `og-image.png`, `robots.txt`, `sitemap.xml` - doplňky
 
 ## Hosting
 
@@ -34,26 +34,26 @@ scp site.tgz pve:/tmp/site.tgz
 ssh pve "deploy-web inert-recyklace < /tmp/site.tgz"
 ```
 
-Neposílat `deploy/`, `.git`, `test/` ani README — patří do repa, ne na web.
+Neposílat `deploy/`, `.git`, `test/` ani README - patří do repa, ne na web.
 
 ## Analytika (Umami)
 
 Self-hosted Umami běží na **https://stats.inert-recyklace.cz** (a stejná instance
-i na https://stats.oharek.cz) — CT100, Docker, dashboard jen za přihlášením.
+i na https://stats.oharek.cz) - CT100, Docker, dashboard jen za přihlášením.
 Web je tam registrovaný jako `inert-recyklace.cz`, Website ID je v `analytics.js`.
 `https://stats.inert-recyklace.cz/` přesměrovává (302) rovnou na staty tohoto
-webu — po loginu není potřeba nic proklikávat. Redirect je v NPM
+webu - po loginu není potřeba nic proklikávat. Redirect je v NPM
 (`advanced_config` proxy hostu).
 
 Jazyk dashboardu je uložený v prohlížeči (ne u účtu). `stats.inert-recyklace.cz`
-proto přesměrovává na staty s `?locale=cs-CZ`, takže je **vždycky česky** —
+proto přesměrovává na staty s `?locale=cs-CZ`, takže je **vždycky česky** -
 prohlížeč si to pak pamatuje. Výchozí jazyk instance (`DEFAULT_LOCALE`) je
 v Umami napevno `en-US`; jiné jazyky se řeší tímto parametrem.
 
 - Bez cookies, data zůstávají na vlastním serveru → není potřeba cookie lišta.
 - Dashboard je jen za přihlášením; veřejně je dostupný pouze trackovací skript
   a `POST /api/send`.
-- Pozor: Umami **neposílá e-maily** — reset hesla řeší admin v *Settings → Users*.
+- Pozor: Umami **neposílá e-maily** - reset hesla řeší admin v *Settings → Users*.
 
 ### Co se měří automaticky
 
@@ -71,12 +71,12 @@ v Umami napevno `en-US`; jiné jazyky se řeší tímto parametrem.
 | `odkaz-ven` | klik na cizí web (Mapy, Google, oharek.cz) | `cil`, `text`, `misto` |
 | `kotva` | klik na odkaz v rámci stránky | `cil`, `misto` |
 | `sluzba-otevrena` | rozbalení akordeonu | `sluzba` |
-| `mapa-zapnuta` | zapnutí mapy | — |
+| `mapa-zapnuta` | zapnutí mapy | - |
 | `mapa-prepnuta` | přepnutí Mapy.cz / Google | `mapa` |
-| `prepnuto-tema` | přepnutí světlý/tmavý režim | — |
-| `nahoru` | tlačítko zpět nahoru | — |
-| `scroll-25/50/75/100` | dočtení do hloubky | — |
-| `zustal-15s/60s/180s` | návštěvník zůstal alespoň X sekund | — |
+| `prepnuto-tema` | přepnutí světlý/tmavý režim | - |
+| `nahoru` | tlačítko zpět nahoru | - |
+| `scroll-25/50/75/100` | dočtení do hloubky | - |
+| `zustal-15s/60s/180s` | návštěvník zůstal alespoň X sekund | - |
 | `kampan-utm` | příchod z kampaně s UTM | `source`, `medium`, `campaign`, `content`, `term` |
 
 ### UTM odkazy
@@ -96,7 +96,7 @@ CT100 běží `/opt/umami/retention.sh` z cronu (`/etc/cron.d/umami-retention`,
 
 ## Úpravy
 
-- **Obsah** — `index.html`, sekce `#sluzby`, `#info`, `#mapa`.
-- **Barvy a téma** — `:root` proměnné v `<style>`.
-- **Telefon** — `tel:+420776067343` na dvou místech (hlavička, Informace).
-- **Otevírací doba** — sekce `#info`.
+- **Obsah** - `index.html`, sekce `#sluzby`, `#info`, `#mapa`.
+- **Barvy a téma** - `:root` proměnné v `<style>`.
+- **Telefon** - `tel:+420776067343` na dvou místech (hlavička, Informace).
+- **Otevírací doba** - sekce `#info`.

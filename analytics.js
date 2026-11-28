@@ -1,4 +1,4 @@
-/* Analytika webu — Umami na vlastním serveru (bez cookies, bez cookie lišty).
+/* Analytika webu - Umami na vlastním serveru (bez cookies, bez cookie lišty).
    Načítají index.html i ochrana-osobnich-udaju.html.
    Server: https://stats.oharek.cz (CT100), dashboard jen za přihlášením. */
 window.UMAMI = {
