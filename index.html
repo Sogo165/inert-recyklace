@@ -275,72 +275,72 @@
       color: var(--muted);
     }
 
+    /* ---------- otevírací doba ---------- */
+
+    .hours-bar {
+      padding-top: 24px;
+      padding-bottom: 24px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hours-line {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .hours-line strong { color: var(--fg); font-weight: 500; }
+
+    .hours-line a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      transition: border-color 0.2s;
+    }
+
+    .hours-line a:hover { border-color: var(--accent); }
+
     /* ---------- služby ---------- */
 
-    .acc { border-top: 1px solid var(--line); }
-    .acc details { border-bottom: 1px solid var(--line); }
+    #sluzby { padding-top: clamp(44px, 6vw, 64px); }
 
-    .acc summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 24px 2px;
-      cursor: pointer;
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    .acc summary::-webkit-details-marker { display: none; }
+    .svc {
+      padding: 26px 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
 
-    .acc summary h3 {
-      margin: 0;
+    .svc h3 {
+      margin: 0 0 16px;
       font-size: 12.5px;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
       text-transform: uppercase;
-      transition: color 0.2s;
     }
 
-    .acc summary:hover h3 { color: var(--accent); }
+    .svc ul { margin: 0; padding: 0; list-style: none; }
 
-    .sign { position: relative; flex: none; width: 12px; height: 12px; }
-
-    .sign::before,
-    .sign::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 5px;
-      width: 12px;
-      height: 1px;
-      background: var(--accent);
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .sign::after { transform: rotate(90deg); }
-    details[open] .sign::after { transform: rotate(0deg); opacity: 0; }
-
-    .acc-body { padding: 0 2px; overflow: hidden; }
-
-    .acc-body ul {
-      columns: 2;
-      column-gap: 48px;
-      max-width: 660px;
-      margin: 0;
-      padding: 0 0 30px;
-      list-style: none;
-    }
-
-    .acc-body li {
+    .svc li {
       position: relative;
       margin: 0 0 9px;
       padding-left: 16px;
       font-size: 15px;
       color: var(--muted);
-      break-inside: avoid;
     }
 
-    .acc-body li::before {
+    .svc li:last-child { margin-bottom: 0; }
+
+    .svc li::before {
       content: "";
       position: absolute;
       left: 0;
@@ -351,42 +351,6 @@
       background: var(--accent);
       opacity: 0.6;
     }
-
-    /* ---------- informace ---------- */
-
-    .panels {
-      display: grid;
-      grid-template-columns: minmax(0, 520px);
-      gap: 16px;
-    }
-
-    .panel {
-      padding: 26px 24px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--panel);
-    }
-
-    .panel .label { margin-bottom: 16px; }
-
-    .big {
-      margin: 0;
-      font-size: clamp(1.6rem, 3vw, 2rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-
-    .phone-link {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      transition: border-color 0.2s;
-    }
-
-    .phone-link:hover { border-color: var(--accent); }
 
     /* ---------- mapa ---------- */
 
@@ -556,9 +520,11 @@
 
     /* ---------- responzivita ---------- */
 
+    @media (max-width: 900px) {
+      .services { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 720px) {
-      .panels { grid-template-columns: 1fr; }
-      .acc-body ul { columns: 1; }
       .to-top { right: 16px; bottom: 16px; }
       .foot { padding-right: 64px; }
     }
@@ -573,7 +539,7 @@
       .dot { animation: none; }
       body::before { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .to-top, .sign::before, .sign::after { transition: none; }
+      .to-top { transition: none; }
     }
   </style>
 </head>
@@ -604,70 +570,44 @@
       <p class="lead reveal" style="transition-delay: 220ms;">Prodáváme recyklované materiály a provádíme zemní a demoliční práce. Působíme ve Svitavách a okolí.</p>
     </section>
 
+    <div class="wrap hours-bar reveal">
+      <p class="hours-line">Otevírací doba <strong>Po–Pá 7:00–16:00</strong>, jindy dle telefonické dohody · <a href="tel:+420776067343">+420 776 067 343</a></p>
+    </div>
+
     <section id="sluzby" class="wrap section">
       <h2 class="label reveal">Služby</h2>
 
-      <div class="acc reveal" style="transition-delay: 100ms;">
+      <div class="services">
 
-        <details>
-          <summary>
-            <h3>Příjem a likvidace stavebních odpadů</h3>
-            <span class="sign" aria-hidden="true"></span>
-          </summary>
-          <div class="acc-body">
-            <ul>
-              <li>Beton</li>
-              <li>Stavební suť</li>
-              <li>Asfaltové kry bez obsahu dehtu</li>
-              <li>Výkopová zemina</li>
-            </ul>
-          </div>
-        </details>
+        <article class="svc reveal">
+          <h3>Příjem a likvidace stavebních odpadů</h3>
+          <ul>
+            <li>Beton</li>
+            <li>Stavební suť</li>
+            <li>Asfaltové kry bez obsahu dehtu</li>
+            <li>Výkopová zemina</li>
+          </ul>
+        </article>
 
-        <details>
-          <summary>
-            <h3>Prodej recyklovaných materiálů</h3>
-            <span class="sign" aria-hidden="true"></span>
-          </summary>
-          <div class="acc-body">
-            <ul>
-              <li>Betonový recyklát</li>
-              <li>Prosívaná (katrovaná) zemina</li>
-              <li>Frézovaný asfalt</li>
-              <li>Lomový kámen</li>
-              <li>Opukový kámen zdící</li>
-            </ul>
-          </div>
-        </details>
+        <article class="svc reveal" style="transition-delay: 80ms;">
+          <h3>Prodej recyklovaných materiálů</h3>
+          <ul>
+            <li>Betonový recyklát</li>
+            <li>Prosívaná (katrovaná) zemina</li>
+            <li>Frézovaný asfalt</li>
+            <li>Lomový kámen</li>
+            <li>Opukový kámen zdící</li>
+          </ul>
+        </article>
 
-        <details>
-          <summary>
-            <h3>Zemní a demoliční práce</h3>
-            <span class="sign" aria-hidden="true"></span>
-          </summary>
-          <div class="acc-body">
-            <ul>
-              <li>Pásový bagr 25 t, demoliční drapák, bourací kladivo</li>
-              <li>3× Tatra 8×8</li>
-              <li>1× Tatra 6×6</li>
-            </ul>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
-    <section id="info" class="wrap section">
-      <h2 class="label reveal">Informace</h2>
-
-      <div class="panels">
-
-        <div class="panel reveal">
-          <h3 class="label">Otevírací doba</h3>
-          <p class="big">7:00–16:00</p>
-          <p class="note">Pondělí až pátek, jindy dle telefonické dohody.</p>
-          <p class="note"><a class="phone-link" href="tel:+420776067343">+420 776 067 343</a></p>
-        </div>
+        <article class="svc reveal" style="transition-delay: 160ms;">
+          <h3>Zemní a demoliční práce</h3>
+          <ul>
+            <li>Pásový bagr 25 t, demoliční drapák, bourací kladivo</li>
+            <li>3× Tatra 8×8</li>
+            <li>1× Tatra 6×6</li>
+          </ul>
+        </article>
 
       </div>
     </section>
@@ -788,68 +728,6 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
       items.forEach(function (el) { io.observe(el); });
-    })();
-
-    /* plynulé rozevírání + vždy jen jedna otevřená sekce */
-    (function () {
-      var all = Array.prototype.slice.call(document.querySelectorAll('.acc details'));
-      if (!all.length) return;
-
-      var DUR = 320;
-      var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
-
-      function bodyOf(d) { return d.querySelector('.acc-body'); }
-
-      function expand(d) {
-        var body = bodyOf(d);
-        d.open = true;
-        if (!body) return;
-        body.style.overflow = 'hidden';
-        body.style.height = '0px';
-        void body.offsetHeight;
-        body.style.transition = 'height ' + DUR + 'ms ' + EASE;
-        body.style.height = body.scrollHeight + 'px';
-        window.setTimeout(function () {
-          body.style.transition = '';
-          body.style.height = '';
-          body.style.overflow = '';
-        }, DUR + 30);
-      }
-
-      function collapse(d) {
-        var body = bodyOf(d);
-        var token = (d._token || 0) + 1;
-        d._token = token;
-        if (!body) { d.open = false; return; }
-        body.style.overflow = 'hidden';
-        body.style.height = body.scrollHeight + 'px';
-        void body.offsetHeight;
-        body.style.transition = 'height ' + DUR + 'ms ' + EASE;
-        body.style.height = '0px';
-        window.setTimeout(function () {
-          if (d._token !== token) return;
-          d.open = false;
-          body.style.transition = '';
-          body.style.height = '';
-          body.style.overflow = '';
-        }, DUR + 10);
-      }
-
-      all.forEach(function (d) {
-        var summary = d.querySelector('summary');
-        if (!summary) return;
-        summary.addEventListener('click', function (e) {
-          e.preventDefault();
-          if (d.open) {
-            collapse(d);
-          } else {
-            all.forEach(function (other) {
-              if (other !== d && other.open) collapse(other);
-            });
-            expand(d);
-          }
-        });
-      });
     })();
 
     /* přepínač Mapy.cz / Google */
