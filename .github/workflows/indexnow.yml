@@ -1,0 +1,17 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Odeslat URL do IndexNow
+        run: |
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"host":"inert-recyklace.cz","key":"c7a41f9e2b6d48c3a1f05e7b9d2c4a68","keyLocation":"https://inert-recyklace.cz/c7a41f9e2b6d48c3a1f05e7b9d2c4a68.txt","urlList":["https://inert-recyklace.cz/"]}'
