@@ -278,29 +278,47 @@
     /* ---------- otevírací doba ---------- */
 
     .hours-bar {
-      padding-top: 24px;
-      padding-bottom: 24px;
+      padding-top: 26px;
+      padding-bottom: 26px;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
 
-    .hours-line {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.7;
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .fact {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 36px;
+      border-left: 1px solid var(--line);
+    }
+
+    .fact:first-child { padding-left: 0; border-left: 0; }
+    .fact:last-child { padding-right: 0; }
+
+    .fact-label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    .hours-line strong { color: var(--fg); font-weight: 500; }
-
-    .hours-line a {
-      color: var(--accent);
+    .fact-value {
+      font-size: 15.5px;
+      line-height: 1.4;
+      color: var(--fg);
       text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      transition: border-color 0.2s;
     }
 
-    .hours-line a:hover { border-color: var(--accent); }
+    .fact-note { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+    .fact-phone { color: var(--accent); transition: opacity 0.2s; }
+    .fact-phone:hover { opacity: 0.75; }
 
     /* ---------- služby ---------- */
 
@@ -525,6 +543,8 @@
     }
 
     @media (max-width: 720px) {
+      .facts { flex-direction: column; gap: 18px; }
+      .fact { padding: 0; border-left: 0; }
       .to-top { right: 16px; bottom: 16px; }
       .foot { padding-right: 64px; }
     }
@@ -571,7 +591,21 @@
     </section>
 
     <div class="wrap hours-bar reveal">
-      <p class="hours-line">Otevírací doba <strong>Po–Pá 7:00–16:00</strong>, jindy dle telefonické dohody · <a href="tel:+420776067343">+420 776 067 343</a></p>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">Otevírací doba</span>
+          <span class="fact-value">Po–Pá 7:00–16:00</span>
+          <span class="fact-note">jindy dle telefonické dohody</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Telefon</span>
+          <a class="fact-value fact-phone" href="tel:+420776067343">+420 776 067 343</a>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Lokalita</span>
+          <span class="fact-value">Svitavy a okolí</span>
+        </div>
+      </div>
     </div>
 
     <section id="sluzby" class="wrap section">
@@ -646,7 +680,7 @@
       <div class="foot-company">
         <span>© 2026 INERT-RECYKLACE s.r.o.</span>
         <span>IČ 10744223 · DIČ CZ10744223 · IČZ CZE01032</span>
-        <span><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></span>
+        <span><a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a></span>
       </div>
       <div class="foot-credit">
         Web by <a href="https://oharek.cz" target="_blank" rel="noopener">Jan Oharek</a>
