@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ochrana osobních údajů — Inert Recyklace</title>
+  <meta name="description" content="Jak INERT-RECYKLACE s.r.o. nakládá s osobními údaji návštěvníků webu a lidí, kteří nás kontaktují. Anonymní měření návštěvnosti bez cookies.">
+  <link rel="canonical" href="https://inert-recyklace.cz/ochrana-osobnich-udaju.html">
+  <meta name="theme-color" content="#0a0b0a">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    (function () {
+      var mode = null;
+      try { mode = localStorage.getItem('theme'); } catch (e) {}
+      if (mode !== 'dark' && mode !== 'light') {
+        mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', mode);
+    })();
+  </script>
+  <!-- Analytika: Umami (bez cookies, bez cookie lišty). Website ID se vyplňuje v analytics.js. -->
+  <script src="analytics.js" defer></script>
+  <style>
+    :root {
+      --bg: #0a0b0a;
+      --panel: rgba(255, 255, 255, 0.035);
+      --fg: #eef1ee;
+      --muted: #8d968e;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --accent: #8ee08a;
+      --accent-soft: rgba(142, 224, 138, 0.13);
+      --glow: radial-gradient(900px 520px at 50% -12%, rgba(142, 224, 138, 0.13), transparent 62%);
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --wrap: 880px;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f6f2;
+      --panel: rgba(20, 26, 21, 0.03);
+      --fg: #141a15;
+      --muted: #5f6a61;
+      --line: rgba(20, 26, 21, 0.12);
+      --line-strong: rgba(20, 26, 21, 0.24);
+      --accent: #1e6b3f;
+      --accent-soft: rgba(30, 107, 63, 0.10);
+      --glow: radial-gradient(900px 520px at 50% -12%, rgba(30, 107, 63, 0.07), transparent 62%);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--glow);
+      pointer-events: none;
+      z-index: 0;
+      animation: glowShift 26s ease-in-out infinite;
+    }
+
+    @keyframes glowShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.72; transform: scale(1.06); }
+    }
+
+    a { color: inherit; }
+    a:hover { color: var(--accent); }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- hlavička ---------- */
+
+    .site-header { border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .wordmark {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .head-right { display: flex; align-items: center; gap: 18px; }
+
+    .phone {
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .phone:hover { color: var(--accent); border-color: var(--accent); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .theme-toggle:hover { border-color: var(--line-strong); background: var(--panel); }
+
+    /* ---------- dokument ---------- */
+
+    main { padding-top: clamp(52px, 9vw, 88px); padding-bottom: clamp(60px, 9vw, 96px); }
+
+    .label {
+      margin: 0 0 18px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 24ch;
+      font-size: clamp(2rem, 4.6vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .lead { margin: 22px 0 0; max-width: 56ch; color: var(--muted); }
+
+    .note-box {
+      margin: 34px 0 0;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: var(--panel);
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .note-box strong { color: var(--fg); }
+
+    .doc { max-width: 700px; margin-top: 14px; }
+
+    .doc h2 {
+      margin: 46px 0 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+
+    .doc h3 {
+      margin: 28px 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--fg);
+    }
+
+    .doc p, .doc li { font-size: 15px; color: var(--muted); }
+    .doc p { margin: 0 0 12px; }
+    .doc strong { color: var(--fg); font-weight: 600; }
+
+    .doc ul { margin: 0 0 14px; padding: 0; list-style: none; }
+
+    .doc li { position: relative; margin-bottom: 8px; padding-left: 16px; }
+
+    .doc li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+
+    .doc a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+    .doc a:hover { border-color: var(--accent); }
+
+    code {
+      font-size: 0.92em;
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel);
+    }
+
+    /* ---------- patička ---------- */
+
+    footer { border-top: 1px solid var(--line); position: relative; z-index: 1; }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px 24px;
+      padding-top: 26px;
+      padding-bottom: 26px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .foot-company { display: flex; flex-direction: column; gap: 4px; }
+
+    .foot-company a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .foot-company a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .foot-credit {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .foot-credit a { color: var(--fg); text-decoration: none; }
+    .foot-credit a:hover { color: var(--accent); }
+
+    @media (max-width: 480px) {
+      .phone .cc { display: none; }
+      .head-right { gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap head">
+      <a class="wordmark" href="./">Inert Recyklace</a>
+      <div class="head-right">
+        <a class="phone" href="tel:+420776067343"><span class="cc">+420&nbsp;</span>776&nbsp;067&nbsp;343</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý režim" title="Přepnout téma">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="label">Právní informace</p>
+      <h1>Ochrana osobních údajů</h1>
+      <p class="lead">Jak nakládáme s údaji lidí, kteří navštíví tento web nebo nás kontaktují. Naposledy upraveno 28.&nbsp;11.&nbsp;2026.</p>
+
+      <div class="note-box">
+        <strong>Stručně:</strong> web používá anonymní měření návštěvnosti (nástroj Umami). Nepoužívá cookies,
+        neukládá IP adresy v čitelné podobě a nesbírá reklamní profily. Proto tu není žádná cookie lišta.
+      </div>
+
+      <article class="doc">
+
+        <h2>1. Kdo je správcem údajů</h2>
+        <p>Správcem osobních údajů je <strong>INERT-RECYKLACE s.r.o.</strong>, IČ 10744223, DIČ CZ10744223,
+          se sídlem Zadní 441/56, Lačnov, 568 02 Svitavy.</p>
+        <p>Kontakt: telefon <a href="tel:+420776067343">+420 776 067 343</a>, nebo písemně na adrese sídla.</p>
+
+        <h2>2. Jaké údaje zpracováváme a proč</h2>
+
+        <h3>a) Když nás kontaktujete</h3>
+        <p>Když nám zavoláte nebo napíšete, pracujeme s vaším jménem, telefonem, e-mailem a obsahem zprávy.
+          Potřebujeme je k tomu, abychom odpověděli a připravili nabídku.</p>
+        <p>Právní základ: jednání o smlouvě (čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;b) GDPR), u obecných dotazů
+          náš oprávněný zájem na vyřízení komunikace (čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;f) GDPR).</p>
+
+        <h3>b) Návštěvnost webu</h3>
+        <p>Návštěvnost měříme nástrojem <strong>Umami</strong> na vlastním serveru. Zaznamenáváme:</p>
+        <ul>
+          <li>kterou stránku jste otevřeli a odkud jste přišli (odkazující web nebo kampaň v adrese),</li>
+          <li>přibližnou polohu (stát), jazyk, typ zařízení a prohlížeče,</li>
+          <li>jak dlouho jste na stránce zůstali a na která tlačítka jste klikli
+            (telefon, e-mail, mapa, rozbalení služby).</li>
+        </ul>
+        <p>Nástroj <strong>nepoužívá cookies</strong>. IP adresa slouží pouze k určení země a k anonymnímu
+          rozlišení opakovaných návštěv, do statistik se neukládá v čitelné podobě. Data nám neumožňují
+          vás identifikovat.</p>
+        <p>Právní základ: oprávněný zájem na tom, abychom věděli, co na webu funguje
+          (čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;f) GDPR). U anonymních statistik zpravidla vůbec nejde o osobní údaje.</p>
+
+        <h3>c) Technické záznamy hostingu</h3>
+        <p>Poskytovatel hostingu vede běžné provozní záznamy o požadavcích, včetně IP adresy,
+          kvůli bezpečnosti a dostupnosti webu. Právní základ: oprávněný zájem
+          (čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;f) GDPR).</p>
+
+        <h2>3. Cookies a úložiště v prohlížeči</h2>
+        <p>Web nepoužívá cookies pro měření ani pro reklamu, a proto tu není cookie lišta.</p>
+        <p>Jediné, co si web ukládá, je vaše volba světlého nebo tmavého režimu (klíč <code>theme</code>
+          v <code>localStorage</code>). Je to technické nastavení, zůstává ve vašem prohlížeči a nikam se neposílá.</p>
+        <p>Reklamní ani profilovací cookies třetích stran nepoužíváme.</p>
+
+        <h2>4. Komu údaje předáváme</h2>
+        <p>Údaje nepředáváme nikomu pro marketing. Využíváme tyto zpracovatele:</p>
+        <ul>
+          <li><strong>GitHub, Inc.</strong> — hosting webu (GitHub Pages),</li>
+          <li><strong>poskytovatel serveru (VPS)</strong> — provoz naší vlastní instance nástroje Umami
+            a anonymní statistiky návštěvnosti.</li>
+        </ul>
+        <p>Analytiku provozujeme sami na vlastním serveru, ne u třetí strany. Někteří poskytovatelé
+          mohou údaje zpracovávat i mimo EU, a to na základě standardních smluvních doložek nebo jiného
+          vhodného mechanismu podle GDPR.</p>
+
+        <h2>5. Jak dlouho údaje uchováváme</h2>
+        <ul>
+          <li>Poptávky a komunikace: po dobu vyřízení, poté nejdéle 4 roky kvůli možným právním nárokům.</li>
+          <li>Statistiky návštěvnosti: v agregované podobě, surová data automaticky mažeme po 12 měsících.</li>
+          <li>Provozní záznamy hostingu: po dobu stanovenou poskytovatelem.</li>
+        </ul>
+
+        <h2>6. Vaše práva</h2>
+        <p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost
+          a právo vznést námitku proti zpracování z oprávněného zájmu. Pokud je zpracování založené
+          na souhlasu, můžete ho kdykoli odvolat.</p>
+        <p>Stačí se ozvat na výše uvedený kontakt. Pokud nebudete spokojeni, můžete se obrátit na
+          <strong>Úřad pro ochranu osobních údajů</strong>, Pplk. Sochora 27, 170 00 Praha 7,
+          <a href="https://www.uoou.cz" target="_blank" rel="noopener">uoou.cz</a>.</p>
+
+        <h2>7. Automatizované rozhodování</h2>
+        <p>Neprovádíme automatizované rozhodování ani profilování, které by mělo právní účinky
+          nebo se vás obdobně významně dotýkalo.</p>
+
+        <h2>8. Změny těchto zásad</h2>
+        <p>Zásady můžeme upravit, například když přibude nová služba. Aktuální verze je vždy na této
+          adrese. Naposledy upraveno 28.&nbsp;11.&nbsp;2026.</p>
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="foot-company">
+        <span>© 2026 INERT-RECYKLACE s.r.o.</span>
+        <span>IČ 10744223 · DIČ CZ10744223 · IČZ CZE01032</span>
+        <span><a href="./">Zpět na úvod</a></span>
+      </div>
+      <div class="foot-credit">
+        Web by <a href="https://oharek.cz" target="_blank" rel="noopener">Jan Oharek</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn) return;
+
+      function stored() {
+        try {
+          var v = localStorage.getItem('theme');
+          return (v === 'dark' || v === 'light') ? v : null;
+        } catch (e) { return null; }
+      }
+
+      function current() {
+        return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function sync() {
+        var dark = current() === 'dark';
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Přepnout světlý režim' : 'Přepnout tmavý režim');
+        if (meta) meta.setAttribute('content', dark ? '#0a0b0a' : '#f6f6f2');
+      }
+
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!stored()) {
+          root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+          sync();
+        }
+      });
+
+      sync();
+    })();
+  </script>
+
+</body>
+</html>
