@@ -67,6 +67,46 @@
     "areaServed": "Svitavy a okolí"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Jaký odpad přijímáte?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Beton, stavební suť, asfaltové kry bez obsahu dehtu a výkopovou zeminu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kde vás najdu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Areál u Svitav. Přesné souřadnice a mapu najdete v sekci Kde nás najdete."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Prodáváte recyklované materiály?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ano. Betonový recyklát, prosívanou zeminu, frézovaný asfalt, lomový kámen a opukový kámen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jak vás mohu kontaktovat?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Telefonicky na +420 776 067 343, nebo osobně v otevírací době."
+        }
+      }
+    ]
+  }
+  </script>
   <script>
     (function () {
       var mode = null;
@@ -370,6 +410,28 @@
       opacity: 0.6;
     }
 
+    /* ---------- textové sekce ---------- */
+
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .prose a, .faq a { color: var(--accent); }
+
+    .faq { max-width: 68ch; margin: 0; }
+
+    .faq dt {
+      margin: 20px 0 4px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    .faq dt:first-child { margin-top: 0; }
+
+    .faq dd { margin: 0; color: var(--muted); }
+
     /* ---------- mapa ---------- */
 
     .map-head {
@@ -644,6 +706,25 @@
         </article>
 
       </div>
+    </section>
+
+    <section id="odvoz" class="wrap section">
+      <h2 class="label reveal">Kam odvézt suť a stavební odpad</h2>
+      <p class="prose reveal">Stavební suť, beton, asfaltové kry bez obsahu dehtu i výkopovou zeminu přijímáme v areálu u Svitav. Přijet můžete v pracovní dny od 7 do 16 hodin, jindy po telefonické domluvě. Když si nejste jistí, co ještě přijmeme, zavolejte na <a href="tel:+420776067343">+420 776 067 343</a>.</p>
+    </section>
+
+    <section id="faq" class="wrap section">
+      <h2 class="label reveal">Časté otázky</h2>
+      <dl class="faq reveal">
+        <dt>Jaký odpad přijímáte?</dt>
+        <dd>Beton, stavební suť, asfaltové kry bez obsahu dehtu a výkopovou zeminu.</dd>
+        <dt>Kde vás najdu?</dt>
+        <dd>Areál u Svitav. Přesné souřadnice a mapu najdete v sekci <a href="#mapa">Kde nás najdete</a>.</dd>
+        <dt>Prodáváte recyklované materiály?</dt>
+        <dd>Ano. Betonový recyklát, prosívanou zeminu, frézovaný asfalt, lomový kámen a opukový kámen.</dd>
+        <dt>Jak vás mohu kontaktovat?</dt>
+        <dd>Telefonicky na <a href="tel:+420776067343">+420 776 067 343</a>, nebo osobně v otevírací době.</dd>
+      </dl>
     </section>
 
     <section id="mapa" class="wrap section">
